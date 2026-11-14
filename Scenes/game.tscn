@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bxes3q0qmvb2y" path="res://Scenes/player.tscn" id="2_qex66"]
 [ext_resource type="Script" uid="uid://dqx4s0fsmy46a" path="res://Scripts/Managers/wave_manager.gd" id="5_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://bve1ptvbl141m" path="res://Scenes/Bullets/plain_bullet.tscn" id="5_g8yl8"]
+[ext_resource type="Script" uid="uid://c4i7rmq8fa7rr" path="res://Scripts/Utilities/pooled_spawner.gd" id="5_v158k"]
 [ext_resource type="Script" uid="uid://drodrcdr04l4u" path="res://Scripts/Utilities/spawner.gd" id="5_wowpa"]
 [ext_resource type="Script" uid="uid://clanutobf4d8e" path="res://Scripts/Utilities/counter.gd" id="7_v158k"]
 [ext_resource type="Script" uid="uid://ro7htcn6sa2q" path="res://Scripts/Managers/ui_manager.gd" id="8_v158k"]
@@ -53,7 +54,7 @@ environment = SubResource("Environment_oce5p")
 
 [node name="Player" parent="." unique_id=1234377072 node_paths=PackedStringArray("spawner") groups=["Player"] instance=ExtResource("2_qex66")]
 bullet = ExtResource("5_g8yl8")
-spawner = NodePath("BulletSpawner")
+spawner = NodePath("PooledSpawner")
 speed = 15.0
 rotation_speed = 0.1
 
@@ -61,6 +62,12 @@ rotation_speed = 0.1
 script = ExtResource("5_wowpa")
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://drodrcdr04l4u"
+
+[node name="PooledSpawner" type="Node3D" parent="Player" unique_id=497536896 node_paths=PackedStringArray("parent")]
+script = ExtResource("5_v158k")
+packed_scene = ExtResource("5_g8yl8")
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://c4i7rmq8fa7rr"
 
 [node name="WaveManager" type="Node3D" parent="." unique_id=555531295 node_paths=PackedStringArray("enemy_spawner", "spawn_counter")]
 script = ExtResource("5_1l0tm")

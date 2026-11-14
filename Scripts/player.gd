@@ -4,7 +4,7 @@ extends CharacterBody3D
 
 @export_category("Objects")
 @export var bullet: PackedScene
-@export var spawner: Spawner
+@export var spawner: Node
 @export var gun_object: Node
 @export var gun_anchor: Node
 
@@ -50,6 +50,36 @@ func _process_commands():
 		move_backward.execute(self)
 	if Input.is_action_just_pressed("fire"):
 		fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
+	fire_command.execute(self)
 	
 	aim_command.execute(self)
 

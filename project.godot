@@ -24,6 +24,10 @@ WaveInfoTracker="*res://Scripts/Utilities/wave_information.gd"
 Constants="*uid://nnlut3yveife"
 EventBus="*uid://d2qc5dm3owohl"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
 window/size/viewport_width=2560
