@@ -4,7 +4,6 @@ extends CharacterBody3D
 
 @export_category("Objects")
 @export var bullet: PackedScene
-@export var spawner: Spawner
 @export var gun_object: Node
 @export var gun_anchor: Node
 
@@ -59,3 +58,7 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.move_toward(target_velocity, acceleration)
 	move_and_slide()
 	target_velocity = Vector3.ZERO # Reset for next frame
+
+# TO-DO: End the game
+func die():
+	pass

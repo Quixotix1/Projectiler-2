@@ -25,6 +25,9 @@ default_font_size = 60
 
 [node name="Game" type="Node3D" unique_id=644310459]
 
+[node name="Spawner" type="Node3D" parent="." unique_id=1051759165]
+script = ExtResource("5_wowpa")
+
 [node name="Lighting" type="Node3D" parent="." unique_id=1255072273]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting" unique_id=475943025]
@@ -51,31 +54,19 @@ camera_offset_mode_time = 0.35
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
 environment = SubResource("Environment_oce5p")
 
-[node name="Player" parent="." unique_id=1234377072 node_paths=PackedStringArray("spawner") groups=["Player"] instance=ExtResource("2_qex66")]
+[node name="Player" parent="." unique_id=1234377072 groups=["Player"] instance=ExtResource("2_qex66")]
 bullet = ExtResource("5_g8yl8")
-spawner = NodePath("BulletSpawner")
 speed = 15.0
 rotation_speed = 0.1
 
-[node name="BulletSpawner" type="Node3D" parent="Player" unique_id=975145573 node_paths=PackedStringArray("parent")]
-script = ExtResource("5_wowpa")
-parent = NodePath("../..")
-metadata/_custom_type_script = "uid://drodrcdr04l4u"
-
-[node name="WaveManager" type="Node3D" parent="." unique_id=555531295 node_paths=PackedStringArray("enemy_spawner", "spawn_counter")]
+[node name="WaveManager" type="Node3D" parent="." unique_id=555531295]
 script = ExtResource("5_1l0tm")
-enemy_spawner = NodePath("EnemySpawner")
-spawn_counter = NodePath("EnemyCounter")
+enemy_spawn_delay = null
 min_spawn_distance = 5.0
 max_spawn_distance = 25.0
 
 [node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=192956334]
 wait_time = 2.0
-
-[node name="EnemySpawner" type="Node3D" parent="WaveManager" unique_id=1894392231 node_paths=PackedStringArray("parent")]
-script = ExtResource("5_wowpa")
-parent = NodePath("../..")
-metadata/_custom_type_script = "uid://drodrcdr04l4u"
 
 [node name="EnemyCounter" type="Node" parent="WaveManager" unique_id=1715354711]
 script = ExtResource("7_v158k")
@@ -83,9 +74,11 @@ metadata/_custom_type_script = "uid://clanutobf4d8e"
 
 [node name="UI" type="Control" parent="." unique_id=665505758 node_paths=PackedStringArray("next_wave_button")]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("8_v158k")
 next_wave_button = NodePath("NextWaveButton")
 

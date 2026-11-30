@@ -2,6 +2,7 @@
 
 extends CharacterBody3D
 
+var dead = false
 var target_velocity: Vector3
 
 @export var bullets: Array[Node3D]
@@ -20,3 +21,12 @@ func _process(delta: float) -> void:
 	
 	_attack()
 	_update_movement(delta)
+
+func die() -> void:
+	# I do not understand why this runs twice, but this should protect it
+	if dead:
+		return
+	dead = true
+	
+	WaveInfoTracker.remaining_enemies -= 1
+	queue_free()

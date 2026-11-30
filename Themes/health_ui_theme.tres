@@ -1,0 +1,30 @@
+[gd_resource type="Theme" format=3 uid="uid://bxxfa1bjg5pbf"]
+
+[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/health_panel.png" id="1_2qfua"]
+[ext_resource type="Texture2D" uid="uid://c35ova4nkgfap" path="res://Textures/health_bar_outline.png" id="1_723cw"]
+[ext_resource type="Texture2D" uid="uid://db8ygvle8tbmf" path="res://Textures/health_bar_fill.png" id="2_2qfua"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2qfua"]
+texture = ExtResource("1_2qfua")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(16, 16, 655, 127)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_creex"]
+texture = ExtResource("1_723cw")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_723cw"]
+texture = ExtResource("2_2qfua")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_2qfua")
+ProgressBar/colors/font_color = Color(0, 0, 0, 0)
+ProgressBar/colors/font_outline_color = Color(0, 0, 0, 0)
+ProgressBar/constants/outline_size = 0
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/styles/background = SubResource("StyleBoxTexture_creex")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_723cw")

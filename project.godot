@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 WaveInfoTracker="*res://Scripts/Utilities/wave_information.gd"
 Constants="*uid://nnlut3yveife"
 EventBus="*uid://d2qc5dm3owohl"
+Spawner="*uid://drodrcdr04l4u"
 
 [display]
 

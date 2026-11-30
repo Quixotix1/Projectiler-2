@@ -6,8 +6,9 @@ func _init():
 	pass
 
 func execute(actor: Object = null):
-	actor.spawner.spawn_scene(
+	# TO-DO: Should spawn dynamically based on active bullet
+	Spawner.spawn_scene(
+		Constants.SCENE_PATHS.plain_bullet,
 		actor.gun_object.global_position, 
-		Vector3(0, actor.rotation.y + actor.gun_anchor.rotation.y, 0), 
-		actor.bullet
+		Vector3(0, actor.rotation.y + actor.gun_anchor.rotation.y, 0)
 	)
