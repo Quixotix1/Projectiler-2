@@ -12,13 +12,10 @@ region_rect = Rect2(16, 16, 655, 127)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_creex"]
 texture = ExtResource("1_723cw")
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_723cw"]
 texture = ExtResource("2_2qfua")
 axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
 [resource]
 Panel/styles/panel = SubResource("StyleBoxTexture_2qfua")

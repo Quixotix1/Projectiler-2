@@ -3,7 +3,6 @@ class_name Player
 extends CharacterBody3D
 
 @export_category("Objects")
-@export var bullet: PackedScene
 @export var gun_object: Node
 @export var gun_anchor: Node
 
@@ -12,6 +11,7 @@ extends CharacterBody3D
 @export var speed = 10.0
 @export var acceleration = 2.0
 @export var rotation_speed = 10.0
+@export var damage_force = 30.0
 
 var target_velocity = Vector3.ZERO # Player will accelerate to this velocity at "acceleration"
 
@@ -61,4 +61,12 @@ func _physics_process(delta: float) -> void:
 
 # TO-DO: End the game
 func die():
-	pass
+	queue_free()
+
+func take_damage(damaging_object: Node3D):
+	EventBus.player_take_damage.emit()
+	
+	var damage_vector = position.direction_to(damaging_object.position).rotated(Vector3.UP, -rotation.y + PI)
+	damage_vector *= damage_force
+	
+	velocity = damage_vector

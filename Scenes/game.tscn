@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dnbcpro2ndr67" path="res://Scripts/Utilities/camera_follow.gd" id="1_wn7y1"]
 [ext_resource type="PackedScene" uid="uid://bxes3q0qmvb2y" path="res://Scenes/player.tscn" id="2_qex66"]
-[ext_resource type="Script" uid="uid://dqx4s0fsmy46a" path="res://Scripts/Managers/wave_manager.gd" id="5_1l0tm"]
-[ext_resource type="PackedScene" uid="uid://bve1ptvbl141m" path="res://Scenes/Bullets/plain_bullet.tscn" id="5_g8yl8"]
+[ext_resource type="Script" uid="uid://dqx4s0fsmy46a" path="res://Scripts/Enemies/wave_manager.gd" id="5_1l0tm"]
+[ext_resource type="Theme" uid="uid://dyinbwbyn1scn" path="res://Themes/wave_progress_ui.tres" id="5_i6g32"]
+[ext_resource type="Script" uid="uid://ro7htcn6sa2q" path="res://Scripts/UI/ui_manager.gd" id="5_v158k"]
 [ext_resource type="Script" uid="uid://drodrcdr04l4u" path="res://Scripts/Utilities/spawner.gd" id="5_wowpa"]
-[ext_resource type="Script" uid="uid://clanutobf4d8e" path="res://Scripts/Utilities/counter.gd" id="7_v158k"]
-[ext_resource type="Script" uid="uid://ro7htcn6sa2q" path="res://Scripts/Managers/ui_manager.gd" id="8_v158k"]
+[ext_resource type="Theme" uid="uid://bxxfa1bjg5pbf" path="res://Themes/health_ui_theme.tres" id="7_1l0tm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8px7"]
 albedo_color = Color(0, 0, 0, 1)
@@ -19,9 +19,6 @@ size = Vector2(100, 100)
 [sub_resource type="Environment" id="Environment_oce5p"]
 ssao_intensity = 16.0
 glow_enabled = true
-
-[sub_resource type="Theme" id="Theme_f3ltc"]
-default_font_size = 60
 
 [node name="Game" type="Node3D" unique_id=644310459]
 
@@ -55,50 +52,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
 environment = SubResource("Environment_oce5p")
 
 [node name="Player" parent="." unique_id=1234377072 groups=["Player"] instance=ExtResource("2_qex66")]
-bullet = ExtResource("5_g8yl8")
 speed = 15.0
 rotation_speed = 0.1
+damage_force = 50.0
 
-[node name="WaveManager" type="Node3D" parent="." unique_id=555531295]
+[node name="WaveManager" type="Node3D" parent="." unique_id=555531295 node_paths=PackedStringArray("spawn_timer")]
 script = ExtResource("5_1l0tm")
-enemy_spawn_delay = null
+spawn_timer = NodePath("SpawnTimer")
 min_spawn_distance = 5.0
 max_spawn_distance = 25.0
 
 [node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=192956334]
 wait_time = 2.0
+one_shot = true
 
-[node name="EnemyCounter" type="Node" parent="WaveManager" unique_id=1715354711]
-script = ExtResource("7_v158k")
-metadata/_custom_type_script = "uid://clanutobf4d8e"
-
-[node name="UI" type="Control" parent="." unique_id=665505758 node_paths=PackedStringArray("next_wave_button")]
+[node name="UI" type="Control" parent="." unique_id=1248921486 node_paths=PackedStringArray("next_wave_button", "health_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("8_v158k")
+script = ExtResource("5_v158k")
 next_wave_button = NodePath("NextWaveButton")
+health_bar = NodePath("HealthBar")
 
-[node name="NextWaveButton" type="Button" parent="UI" unique_id=1724182197]
-layout_mode = 0
-offset_left = 1944.0
-offset_top = 1398.0
-offset_right = 2472.0
-offset_bottom = 1526.0
+[node name="NextWaveButton" type="Button" parent="UI" unique_id=1890823256]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -492.0
+offset_top = -241.0
+offset_right = -92.0
+offset_bottom = -81.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("5_i6g32")
+text = "Next Wave"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="UI/NextWaveButton" unique_id=1161292305]
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=1226605207]
 layout_mode = 0
-offset_left = 39.0
-offset_top = 25.0
-offset_right = 370.0
-offset_bottom = 111.0
-mouse_filter = 2
-theme = SubResource("Theme_f3ltc")
-bbcode_enabled = true
-text = "[b]Next Wave[/b]"
+offset_right = 640.0
+offset_bottom = 128.0
+theme = ExtResource("7_1l0tm")
+max_value = 1.0
+value = 1.0
 
 [connection signal="timeout" from="WaveManager/SpawnTimer" to="WaveManager" method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/NextWaveButton" to="WaveManager" method="_on_next_wave_button_pressed"]

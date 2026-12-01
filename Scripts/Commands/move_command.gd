@@ -20,3 +20,7 @@ func execute(actor: Object = null):
 	
 	var rotated_direction = direction.rotated(Vector3.UP, actor.rotation.y)
 	actor.target_velocity += speed * rotated_direction
+	if actor is Player:
+		print("Update")
+		print(rotated_direction)
+		print(speed)

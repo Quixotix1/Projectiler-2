@@ -30,3 +30,5 @@ func _on_area_entered(area: Area3D) -> void:
 		_die()
 	elif "damage" in area.get_parent():
 		take_damage(area.get_parent().damage)
+		if get_parent().has_method("take_damage"):
+			get_parent().take_damage(area.get_parent())

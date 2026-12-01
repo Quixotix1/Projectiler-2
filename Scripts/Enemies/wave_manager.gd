@@ -1,12 +1,15 @@
 extends Node3D
 
-@export var spawn_counter: Counter
-@export var enemy_spawn_delay = 1.0 # TO-DO: I don't know where I want this in the final deliverable, but definitely not here
+@export var spawn_timer: Timer
 @export var min_spawn_distance: float
 @export var max_spawn_distance: float
 
+var spawn_counter: Counter
+
 func _ready() -> void:
+	spawn_counter = Counter.new()
 	EventBus.wave_start.connect(_on_wave_start)
+	spawn_counter.ticked.connect(_on_spawn_counter_ticked)
 
 func _on_next_wave_button_pressed() -> void:
 	EventBus.wave_start.emit()
@@ -18,13 +21,16 @@ func _on_next_wave_button_pressed() -> void:
 # modifier, or otherwise use logic to generate a wave.
 func _on_wave_start():
 	print("Start wave.")
-	$SpawnTimer.wait_time = enemy_spawn_delay
 	spawn_counter.set_count(WaveInfoTracker.current_wave)
 	WaveInfoTracker.remaining_enemies = WaveInfoTracker.current_wave
-	$SpawnTimer.start()
+	spawn_counter.tick()
 
-# TO-DO: Not a fan of the direct references to $SpawnTimer, should be refactored somehow
-func _on_spawn_timer_timeout() -> void:
+func _on_spawn_counter_ticked(count_is_zero: bool) -> void:
+	if count_is_zero:
+		spawn_timer.stop()
+	else:
+		spawn_timer.start()
+	
 	print("Spawn enemy")
 	var x = randf_range(-1, 1)
 	var y = randf_range(-1, 1)
@@ -34,6 +40,6 @@ func _on_spawn_timer_timeout() -> void:
 	spawn_position = spawn_position * spawn_scale
 	
 	Spawner.spawn_scene(Constants.SCENE_PATHS.basic_enemy, spawn_position, Vector3.ZERO)
-	
-	if spawn_counter.tick():
-		$SpawnTimer.stop()
+
+func _on_spawn_timer_timeout() -> void:
+	spawn_counter.tick()

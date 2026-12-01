@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://vuu8duoo6lfu"]
+
+[ext_resource type="PackedScene" uid="uid://dy8lce8n61iwk" path="res://Models/heart.glb" id="1_m2xvh"]
+
+[node name="heart" unique_id=98568968 instance=ExtResource("1_m2xvh")]
