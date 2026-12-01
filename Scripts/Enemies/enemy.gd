@@ -28,5 +28,5 @@ func die() -> void:
 		return
 	dead = true
 	
-	WaveInfoTracker.remaining_enemies -= 1
+	EventBus.enemy_dies.emit()
 	queue_free()

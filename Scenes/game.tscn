@@ -66,7 +66,7 @@ max_spawn_distance = 25.0
 wait_time = 2.0
 one_shot = true
 
-[node name="UI" type="Control" parent="." unique_id=1248921486 node_paths=PackedStringArray("next_wave_button", "health_bar")]
+[node name="UI" type="Control" parent="." unique_id=1248921486 node_paths=PackedStringArray("next_wave_button", "health_bar", "wave_progress_tracker")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,6 +76,7 @@ grow_vertical = 2
 script = ExtResource("5_v158k")
 next_wave_button = NodePath("NextWaveButton")
 health_bar = NodePath("HealthBar")
+wave_progress_tracker = NodePath("VSlider")
 
 [node name="NextWaveButton" type="Button" parent="UI" unique_id=1890823256]
 layout_mode = 1
@@ -100,6 +101,23 @@ offset_bottom = 128.0
 theme = ExtResource("7_1l0tm")
 max_value = 1.0
 value = 1.0
+
+[node name="VSlider" type="VSlider" parent="UI" unique_id=66376098]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -129.0
+offset_top = -1546.0
+offset_right = -90.0
+offset_bottom = -262.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("5_i6g32")
+editable = false
+scrollable = false
 
 [connection signal="timeout" from="WaveManager/SpawnTimer" to="WaveManager" method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/NextWaveButton" to="WaveManager" method="_on_next_wave_button_pressed"]

@@ -1017,17 +1017,7 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"4\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M0 3V1h16v2z\"/></svg>
 "
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sw58u"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.4)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 6
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ahg1b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyvmv"]
 content_margin_left = 4.0
@@ -1085,6 +1075,6 @@ VSlider/icons/grabber = SubResource("DPITexture_n0l8u")
 VSlider/icons/grabber_disabled = SubResource("DPITexture_6eewi")
 VSlider/icons/grabber_highlight = SubResource("DPITexture_q8n3x")
 VSlider/icons/tick = SubResource("DPITexture_4fhaa")
-VSlider/styles/grabber_area = SubResource("StyleBoxFlat_sw58u")
+VSlider/styles/grabber_area = SubResource("StyleBoxTexture_ahg1b")
 VSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_jyvmv")
 VSlider/styles/slider = SubResource("StyleBoxFlat_sbblk")
