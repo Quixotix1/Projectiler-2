@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://ro7htcn6sa2q" path="res://Scripts/UI/ui_manager.gd" id="5_v158k"]
 [ext_resource type="Script" uid="uid://drodrcdr04l4u" path="res://Scripts/Utilities/spawner.gd" id="5_wowpa"]
 [ext_resource type="Theme" uid="uid://bxxfa1bjg5pbf" path="res://Themes/health_ui_theme.tres" id="7_1l0tm"]
+[ext_resource type="Script" uid="uid://brmf16wwhd0qo" path="res://Scripts/UI/v_slider_pro.gd" id="7_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/health_panel.png" id="8_v158k"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8px7"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(0.08627451, 0.050980393, 0.18039216, 1)
 metallic_specular = 0.2
 
 [sub_resource type="QuadMesh" id="QuadMesh_powea"]
@@ -75,7 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_v158k")
 next_wave_button = NodePath("NextWaveButton")
-health_bar = NodePath("HealthBar")
+health_bar = NodePath("NinePatchRect/HealthBar")
 wave_progress_tracker = NodePath("VSlider")
 
 [node name="NextWaveButton" type="Button" parent="UI" unique_id=1890823256]
@@ -94,15 +96,8 @@ grow_vertical = 0
 theme = ExtResource("5_i6g32")
 text = "Next Wave"
 
-[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=1226605207]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 128.0
-theme = ExtResource("7_1l0tm")
-max_value = 1.0
-value = 1.0
-
 [node name="VSlider" type="VSlider" parent="UI" unique_id=66376098]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -116,8 +111,36 @@ offset_bottom = -262.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_i6g32")
+step = 0.01
 editable = false
 scrollable = false
+script = ExtResource("7_h4fw4")
+slide_time = 0.75
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI" unique_id=251363080]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 712.0
+offset_bottom = 176.0
+theme = ExtResource("7_1l0tm")
+texture = ExtResource("8_v158k")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="HealthBar" type="ProgressBar" parent="UI/NinePatchRect" unique_id=1226605207]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 664.0
+offset_bottom = 144.0
+theme = ExtResource("7_1l0tm")
+max_value = 1.0
+value = 1.0
 
 [connection signal="timeout" from="WaveManager/SpawnTimer" to="WaveManager" method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/NextWaveButton" to="WaveManager" method="_on_next_wave_button_pressed"]

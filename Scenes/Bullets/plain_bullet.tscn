@@ -23,5 +23,7 @@ max_health = 1
 shape = SubResource("SphereShape3D_2vw2y")
 
 [node name="destruction_timer" type="Timer" parent="." unique_id=1131025679]
+wait_time = 3.0
+autostart = true
 
 [connection signal="timeout" from="destruction_timer" to="." method="_on_destruction_timer_timeout"]

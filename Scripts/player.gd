@@ -66,7 +66,7 @@ func die():
 func take_damage(damaging_object: Node3D):
 	EventBus.player_take_damage.emit()
 	
-	var damage_vector = position.direction_to(damaging_object.position).rotated(Vector3.UP, -rotation.y + PI)
+	var damage_vector = position.direction_to(damaging_object.position).rotated(Vector3.UP, PI)
 	damage_vector *= damage_force
 	
 	velocity = damage_vector

@@ -8,7 +8,7 @@ enum MenuState {
 
 @export var next_wave_button: Button
 @export var health_bar: ProgressBar
-@export var wave_progress_tracker: VSlider
+@export var wave_progress_tracker: VSliderPro
 
 @onready var player = get_tree().get_first_node_in_group("Player")
 
@@ -18,7 +18,6 @@ func _ready() -> void:
 	wave_progress_tracker.visible = false
 	
 	EventBus.wave_start.connect(_on_wave_start)
-	EventBus.wave_initialized.connect(_on_wave_init)
 	EventBus.wave_complete.connect(_on_wave_complete)
 	EventBus.player_take_damage.connect(_on_player_take_damage)
 	EventBus.enemy_dies.connect(_on_enemy_death)
@@ -28,13 +27,18 @@ func _on_wave_start():
 	
 	wave_progress_tracker.visible = true
 	next_wave_button.visible = false
-
-func _on_wave_init():
-	wave_progress_tracker.tick_count = WaveInfoTracker.current_wave + 1
-	wave_progress_tracker.max_value = WaveInfoTracker.current_wave
-	wave_progress_tracker.value = WaveInfoTracker.current_wave
+	
+	await get_tree().process_frame
+	
+	wave_progress_tracker.kill_slide()
+	wave_progress_tracker.tick_count = WaveInfoTracker.remaining_enemies + 1
+	wave_progress_tracker.max_value = WaveInfoTracker.remaining_enemies
+	wave_progress_tracker.value = WaveInfoTracker.remaining_enemies
 
 func _on_wave_complete():
+	await get_tree().process_frame # Start function at the next frame
+	await wave_progress_tracker.value_tween.finished
+	
 	_cycle_state()
 	
 	wave_progress_tracker.visible = false
@@ -45,7 +49,7 @@ func _on_player_take_damage():
 	health_bar.value = (float)(player_health_component.health) / (float)(player_health_component.max_health)
 
 func _on_enemy_death():
-	wave_progress_tracker.value -= 1
+	wave_progress_tracker.set_value_slide(-1)
 
 func _cycle_state():
 	if current_state == MenuState.WAITING:

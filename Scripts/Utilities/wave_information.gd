@@ -15,7 +15,6 @@ func _ready() -> void:
 
 func _on_wave_start():
 	WaveInfoTracker.current_wave += 1
-	EventBus.wave_initialized.emit()
 
 func _on_enemy_dies():
 	WaveInfoTracker.remaining_enemies -= 1
