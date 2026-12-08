@@ -10,6 +10,9 @@ enum MenuState {
 @export var health_bar: ProgressBar
 @export var wave_progress_tracker: VSliderPro
 
+@export var wave_menu_items: Control
+@export var game_over_menu_items: Control
+
 @onready var player = get_tree().get_first_node_in_group("Player")
 
 var current_state = MenuState.WAITING
@@ -21,6 +24,7 @@ func _ready() -> void:
 	EventBus.wave_complete.connect(_on_wave_complete)
 	EventBus.player_take_damage.connect(_on_player_take_damage)
 	EventBus.enemy_dies.connect(_on_enemy_death)
+	EventBus.game_over.connect(_on_game_over)
 
 func _on_wave_start():
 	_cycle_state()
@@ -56,3 +60,11 @@ func _cycle_state():
 		current_state = MenuState.IN_GAME
 	if current_state == MenuState.IN_GAME:
 		current_state = MenuState.WAITING
+
+func _on_game_over():
+	wave_menu_items.hide()
+	game_over_menu_items.show()
+
+func _on_retry_button_pressed() -> void:
+	Spawner.clear_spawner()
+	get_tree().reload_current_scene()

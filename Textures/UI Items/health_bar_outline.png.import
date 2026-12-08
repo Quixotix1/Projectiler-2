@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7obv8x217ode"
-path="res://.godot/imported/health_panel.png-2685b1bd9834fb8886bd9b2b6f65b711.ctex"
+uid="uid://c35ova4nkgfap"
+path="res://.godot/imported/health_bar_outline.png-e58bd92a1b85485443ffd4c56b826bbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/health_panel.png"
-dest_files=["res://.godot/imported/health_panel.png-2685b1bd9834fb8886bd9b2b6f65b711.ctex"]
+source_file="res://Textures/UI Items/health_bar_outline.png"
+dest_files=["res://.godot/imported/health_bar_outline.png-e58bd92a1b85485443ffd4c56b826bbf.ctex"]
 
 [params]
 

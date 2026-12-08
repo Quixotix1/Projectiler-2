@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dryqbbimrq85j"
-path="res://.godot/imported/tick.png-35f3b5619e8db29f7d00c17b97e1dc85.ctex"
+uid="uid://db8ygvle8tbmf"
+path="res://.godot/imported/health_bar_fill.png-0890ef52c1d678c1bbbbd301c76ef516.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/tick.png"
-dest_files=["res://.godot/imported/tick.png-35f3b5619e8db29f7d00c17b97e1dc85.ctex"]
+source_file="res://Textures/UI Items/health_bar_fill.png"
+dest_files=["res://.godot/imported/health_bar_fill.png-0890ef52c1d678c1bbbbd301c76ef516.ctex"]
 
 [params]
 

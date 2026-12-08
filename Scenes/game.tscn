@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2x2ga32644gh"]
 
 [ext_resource type="Script" uid="uid://dnbcpro2ndr67" path="res://Scripts/Utilities/camera_follow.gd" id="1_wn7y1"]
+[ext_resource type="Texture2D" uid="uid://cdi1o82eewret" path="res://Textures/area_background.png" id="2_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://bxes3q0qmvb2y" path="res://Scenes/player.tscn" id="2_qex66"]
 [ext_resource type="Script" uid="uid://dqx4s0fsmy46a" path="res://Scripts/Enemies/wave_manager.gd" id="5_1l0tm"]
 [ext_resource type="Theme" uid="uid://dyinbwbyn1scn" path="res://Themes/wave_progress_ui.tres" id="5_i6g32"]
@@ -8,21 +9,54 @@
 [ext_resource type="Script" uid="uid://drodrcdr04l4u" path="res://Scripts/Utilities/spawner.gd" id="5_wowpa"]
 [ext_resource type="Theme" uid="uid://bxxfa1bjg5pbf" path="res://Themes/health_ui_theme.tres" id="7_1l0tm"]
 [ext_resource type="Script" uid="uid://brmf16wwhd0qo" path="res://Scripts/UI/v_slider_pro.gd" id="7_h4fw4"]
-[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/health_panel.png" id="8_v158k"]
+[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/UI Items/health_panel.png" id="8_v158k"]
+[ext_resource type="Texture2D" uid="uid://dk1sfng0on6ei" path="res://Textures/UI Items/game_over_icon.png" id="11_nb51f"]
+[ext_resource type="PackedScene" uid="uid://gtecndyo4mil" path="res://Models/Boulders/boulder_a.glb" id="11_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://d2r7m01667w8d" path="res://Models/Boulders/boulder_b.glb" id="12_1phco"]
+[ext_resource type="Theme" uid="uid://c53fjk3melpvk" path="res://Themes/game_over.tres" id="12_nnt18"]
+[ext_resource type="PackedScene" uid="uid://cdciiqdf72bo4" path="res://Models/Boulders/boulder_c.glb" id="13_nb51f"]
+[ext_resource type="PackedScene" uid="uid://dg6ed8sqiq6wm" path="res://Models/fence.glb" id="14_1phco"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8px7"]
-albedo_color = Color(0.08627451, 0.050980393, 0.18039216, 1)
-metallic_specular = 0.2
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ldgsr"]
+sky_top_color = Color(0.18039216, 0.23529412, 0.3019608, 1)
+sky_horizon_color = Color(0.18039216, 0.23529412, 0.3019608, 1)
+ground_bottom_color = Color(0.024270318, 0.004097058, 0.08822971, 1)
+ground_horizon_color = Color(0.18039216, 0.23529412, 0.3019608, 1)
+
+[sub_resource type="Sky" id="Sky_o5yvi"]
+sky_material = SubResource("ProceduralSkyMaterial_ldgsr")
+
+[sub_resource type="Environment" id="Environment_rku1e"]
+background_mode = 2
+background_energy_multiplier = 0.75
+sky = SubResource("Sky_o5yvi")
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.21
+glow_strength = 1.07
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5yvi"]
+albedo_texture = ExtResource("2_ldgsr")
 
 [sub_resource type="QuadMesh" id="QuadMesh_powea"]
-material = SubResource("StandardMaterial3D_w8px7")
 size = Vector2(100, 100)
 
-[sub_resource type="Environment" id="Environment_oce5p"]
-ssao_intensity = 16.0
-glow_enabled = true
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_c4dyq"]
+plane = Plane(0, 0, 1, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_o5yvi"]
+plane = Plane(-1, 0, 0, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_rku1e"]
+plane = Plane(0, 0, -1, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ldgsr"]
+plane = Plane(1, 0, 0, 0)
 
 [node name="Game" type="Node3D" unique_id=644310459]
+
+[node name="EnvironmentalPostProcessing" type="WorldEnvironment" parent="." unique_id=800672896]
+environment = SubResource("Environment_rku1e")
 
 [node name="Spawner" type="Node3D" parent="." unique_id=1051759165]
 script = ExtResource("5_wowpa")
@@ -39,19 +73,19 @@ sky_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.10352e-05, 4.76837e-07, -0.00693727)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1957310995]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.009190559, 0.012091637, -0.00028061867)
+material_override = SubResource("StandardMaterial3D_o5yvi")
 mesh = SubResource("QuadMesh_powea")
 
 [node name="CameraPivot" type="Marker3D" parent="." unique_id=1029654138 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
 script = ExtResource("1_wn7y1")
 player = NodePath("../Player")
-camera_offset_mode_delta = 5.0
-camera_offset_mode_time = 0.35
+camera_offset = 5.0
+camera_offset_time = 0.45
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1951190704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
-environment = SubResource("Environment_oce5p")
 
 [node name="Player" parent="." unique_id=1234377072 groups=["Player"] instance=ExtResource("2_qex66")]
 speed = 15.0
@@ -61,14 +95,14 @@ damage_force = 50.0
 [node name="WaveManager" type="Node3D" parent="." unique_id=555531295 node_paths=PackedStringArray("spawn_timer")]
 script = ExtResource("5_1l0tm")
 spawn_timer = NodePath("SpawnTimer")
-min_spawn_distance = 5.0
-max_spawn_distance = 25.0
+min_spawn_distance = 10.0
+max_spawn_distance = 40.0
 
 [node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=192956334]
 wait_time = 2.0
 one_shot = true
 
-[node name="UI" type="Control" parent="." unique_id=1248921486 node_paths=PackedStringArray("next_wave_button", "health_bar", "wave_progress_tracker")]
+[node name="UI" type="Control" parent="." unique_id=1248921486 node_paths=PackedStringArray("next_wave_button", "health_bar", "wave_progress_tracker", "wave_menu_items", "game_over_menu_items")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,27 +110,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_v158k")
-next_wave_button = NodePath("NextWaveButton")
-health_bar = NodePath("NinePatchRect/HealthBar")
-wave_progress_tracker = NodePath("VSlider")
+next_wave_button = NodePath("WaveMenuItems/NextWaveButton")
+health_bar = NodePath("WaveMenuItems/NinePatchRect/HealthBar")
+wave_progress_tracker = NodePath("WaveMenuItems/VSlider")
+wave_menu_items = NodePath("WaveMenuItems")
+game_over_menu_items = NodePath("GameOverMenuItems")
 
-[node name="NextWaveButton" type="Button" parent="UI" unique_id=1890823256]
+[node name="WaveMenuItems" type="Control" parent="UI" unique_id=1267499766]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NextWaveButton" type="Button" parent="UI/WaveMenuItems" unique_id=1890823256]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -492.0
-offset_top = -241.0
-offset_right = -92.0
-offset_bottom = -81.0
+offset_left = 1914.0
+offset_top = 1263.0
+offset_right = 2375.0
+offset_bottom = 1479.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_i6g32")
-text = "Next Wave"
 
-[node name="VSlider" type="VSlider" parent="UI" unique_id=66376098]
+[node name="VSlider" type="VSlider" parent="UI/WaveMenuItems" unique_id=66376098]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
@@ -104,10 +144,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -129.0
-offset_top = -1546.0
-offset_right = -90.0
-offset_bottom = -262.0
+offset_left = 2391.0
+offset_top = 14.0
+offset_right = 2430.0
+offset_bottom = 1298.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_i6g32")
@@ -117,7 +157,7 @@ scrollable = false
 script = ExtResource("7_h4fw4")
 slide_time = 0.75
 
-[node name="NinePatchRect" type="NinePatchRect" parent="UI" unique_id=251363080]
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/WaveMenuItems" unique_id=251363080]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 16.0
@@ -132,7 +172,7 @@ patch_margin_bottom = 16
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="HealthBar" type="ProgressBar" parent="UI/NinePatchRect" unique_id=1226605207]
+[node name="HealthBar" type="ProgressBar" parent="UI/WaveMenuItems/NinePatchRect" unique_id=1226605207]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 16.0
@@ -142,5 +182,647 @@ theme = ExtResource("7_1l0tm")
 max_value = 1.0
 value = 1.0
 
+[node name="GameOverMenuItems" type="Control" parent="UI" unique_id=1476205925]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/GameOverMenuItems" unique_id=1067191390]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 120.0
+offset_right = 600.0
+offset_bottom = 920.0
+grow_horizontal = 2
+texture = ExtResource("11_nb51f")
+
+[node name="RetryButton" type="Button" parent="UI/GameOverMenuItems" unique_id=1241548865]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -640.0
+offset_right = 240.0
+offset_bottom = -240.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("12_nnt18")
+
+[node name="WorldBoundary" type="StaticBody3D" parent="." unique_id=1529762907]
+
+[node name="North" type="CollisionShape3D" parent="WorldBoundary" unique_id=482739351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45)
+shape = SubResource("WorldBoundaryShape3D_c4dyq")
+
+[node name="East" type="CollisionShape3D" parent="WorldBoundary" unique_id=249971430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_o5yvi")
+
+[node name="South" type="CollisionShape3D" parent="WorldBoundary" unique_id=472953415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
+shape = SubResource("WorldBoundaryShape3D_rku1e")
+
+[node name="West" type="CollisionShape3D" parent="WorldBoundary" unique_id=1872225798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_ldgsr")
+
+[node name="Boulders" type="Node3D" parent="." unique_id=1777019031]
+
+[node name="ClustersA" type="Node3D" parent="Boulders" unique_id=795197866]
+
+[node name="BoulderClusterA" type="Node3D" parent="Boulders/ClustersA" unique_id=86066424]
+transform = Transform3D(0.6642439, 0, 0.7475159, 0, 1, 0, -0.7475159, 0, 0.6642439, -45.714764, -1.0507796, -52.048756)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA" unique_id=771112692 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1102295, 2.7748756, 0.6946945)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA" unique_id=177091283 instance=ExtResource("12_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6244926, 2.6666489, -1.2884827)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA" unique_id=1353513426 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="BoulderClusterA2" type="Node3D" parent="Boulders/ClustersA" unique_id=14134644]
+transform = Transform3D(1.008337, 0, 0.43960944, 0, 1.1, 0, -0.43960944, 0, 1.008337, 39.424583, -1.3703771, -53.249687)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA2" unique_id=819016948 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1102295, 2.7748756, 0.6946945)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA2" unique_id=1134586896 instance=ExtResource("12_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6244926, 2.6666489, -1.2884827)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA2" unique_id=1564334752 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="BoulderClusterA3" type="Node3D" parent="Boulders/ClustersA" unique_id=1011639293]
+transform = Transform3D(0.33869004, 0, 1.0465606, 0, 1.1, 0, -1.0465606, 0, 0.33869004, 49.9029, -1.0294032, 19.909286)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA3" unique_id=1614604827 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1102295, 2.7748756, 0.6946945)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA3" unique_id=2065526288 instance=ExtResource("12_1phco")]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 1.9997559, 2.6666489, -0.12890625)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA3" unique_id=556931931 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="BoulderClusterA4" type="Node3D" parent="Boulders/ClustersA" unique_id=2079318826]
+transform = Transform3D(0.62642866, 0, -0.6462098, 0, 0.9, 0, 0.6462098, 0, 0.62642866, 0.98513174, -0.88597393, 51.90524)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA4" unique_id=627320593 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.9999999, 0, 2.9802322e-08, 0, 0.99999994, 0, -2.9802322e-08, 0, 0.9999999, -4.358452, 2.7748756, 1.4234581)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA4" unique_id=1906160378 instance=ExtResource("12_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6244926, 2.6666489, -1.2884827)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA4" unique_id=1043606549 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="BoulderClusterA5" type="Node3D" parent="Boulders/ClustersA" unique_id=1195297538]
+transform = Transform3D(-0.31058806, 0, 1.0552418, 0, 1.1000001, 0, -1.0552418, 0, -0.31058806, -53.941956, -1.110752, 10.31211)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA5" unique_id=704170595 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1102295, 2.7748756, 0.6946945)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA5" unique_id=1230533023 instance=ExtResource("12_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6244926, 2.6666489, -1.2884827)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA5" unique_id=6520858 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="BoulderClusterA6" type="Node3D" parent="Boulders/ClustersA" unique_id=2131596591]
+transform = Transform3D(-1.2985508, 0, -0.061365098, 0, 1.3, 0, 0.061365098, 0, -1.2985508, 18.404734, -1.0507796, -50.14605)
+
+[node name="boulder_a" parent="Boulders/ClustersA/BoulderClusterA6" unique_id=436427732 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1102295, 2.7748756, 0.6946945)
+
+[node name="boulder_b" parent="Boulders/ClustersA/BoulderClusterA6" unique_id=1294716001 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.99999994, 0, 3.7252903e-09, 0, 0.9999999, 0, -3.7252903e-09, 0, 0.99999994, 1.5691433, 2.6666484, -0.117240906)
+
+[node name="boulder_c" parent="Boulders/ClustersA/BoulderClusterA6" unique_id=808015491 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.39251876, 0, 0.919744, 0, 1, 0, -0.919744, 0, 0.39251876, 3.2801857, 2.433876, 1.0432701)
+
+[node name="ClustersB" type="Node3D" parent="Boulders" unique_id=719231964]
+
+[node name="BoulderClusterB" type="Node3D" parent="Boulders/ClustersB" unique_id=1809220003]
+transform = Transform3D(0.5689894, 0, -0.8223449, 0, 1, 0, 0.8223449, 0, 0.5689894, -32.633545, -0.87570477, -55.338825)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB" unique_id=984906277 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB" unique_id=1023954210 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB" unique_id=450346660 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB" unique_id=2045314369 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB" unique_id=1641303696 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB2" type="Node3D" parent="Boulders/ClustersB" unique_id=1051045772]
+transform = Transform3D(0.25435996, 0, 0.9671097, 0, 1, 0, -0.9671097, 0, 0.25435996, 3.8210669, -1.2083795, -52.8687)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB2" unique_id=43037286 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB2" unique_id=1243104160 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(-0.9594311, 0, -0.28194305, 0, 1, 0, 0.28194305, 0, -0.9594311, 0.13690567, 2.9957008, 0.15034199)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB2" unique_id=1020560260 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB2" unique_id=486420842 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB2" unique_id=1122432301 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB3" type="Node3D" parent="Boulders/ClustersB" unique_id=2098424853]
+transform = Transform3D(-0.015278459, 0, -0.9998833, 0, 1, 0, 0.9998833, 0, -0.015278459, -49.287743, -1.088135, -15.65749)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB3" unique_id=89688863 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB3" unique_id=1878346762 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB3" unique_id=1736741399 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB3" unique_id=602567257 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB3" unique_id=2141333841 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB4" type="Node3D" parent="Boulders/ClustersB" unique_id=2101030541]
+transform = Transform3D(0.9847179, 0, 0.17415717, 0, 1, 0, -0.17415717, 0, 0.9847179, -45.851315, -1.0799859, 50.990192)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB4" unique_id=7747813 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB4" unique_id=380622279 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB4" unique_id=1295923241 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB4" unique_id=1455663105 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB4" unique_id=1914853097 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB5" type="Node3D" parent="Boulders/ClustersB" unique_id=1962068289]
+transform = Transform3D(0.93287975, 0, -0.75480825, 0, 1.2, 0, 0.75480825, 0, 0.93287975, 54.39015, -0.92904806, 44.06218)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB5" unique_id=270253625 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB5" unique_id=373746418 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB5" unique_id=1805015110 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB5" unique_id=1529374335 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB5" unique_id=1396324544 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB6" type="Node3D" parent="Boulders/ClustersB" unique_id=550662320]
+transform = Transform3D(-0.10705167, 0, 0.99425346, 0, 1, 0, -0.99425346, 0, -0.10705167, 50.503464, -1.0262978, -31.20531)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB6" unique_id=2006865179 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB6" unique_id=1877749561 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB6" unique_id=302686471 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB6" unique_id=2025903738 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB6" unique_id=1455745694 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB7" type="Node3D" parent="Boulders/ClustersB" unique_id=1499416278]
+transform = Transform3D(1.1499103, 0, 0.014363587, 0, 1.15, 0, -0.014363587, 0, 1.1499103, 7.7175198, -1.3480365, 49.487713)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB7" unique_id=652184645 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB7" unique_id=123100615 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB7" unique_id=308880865 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB7" unique_id=874864614 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB7" unique_id=74942923 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 4.6020126, 0.8181819, 0.8747387)
+
+[node name="BoulderClusterB8" type="Node3D" parent="Boulders/ClustersB" unique_id=1540532982]
+transform = Transform3D(0.92349714, 0, 0.38360527, 0, 1, 0, -0.38360527, 0, 0.92349714, -52.021603, -0.87570477, 21.857672)
+
+[node name="boulder_b2" parent="Boulders/ClustersB/BoulderClusterB8" unique_id=1320842701 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.92992866, 0.04501554, -0.36497423, 0, 0.99247944, 0.122411355, 0.36773992, -0.11383383, 0.9229351, 2.16156, 2.0986853, 4.4902153)
+
+[node name="boulder_a2" parent="Boulders/ClustersB/BoulderClusterB8" unique_id=1999519614 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13690484, 2.9957008, 0.15034103)
+
+[node name="boulder_b" parent="Boulders/ClustersB/BoulderClusterB8" unique_id=1807199201 instance=ExtResource("12_1phco")]
+transform = Transform3D(-1.0542741, -0.04433634, -0.46964473, -0.010859318, 1.1518633, -0.0843631, 0.47160774, -0.07259053, -1.0518279, -1.6039352, 3.3515282, 4.5027256)
+
+[node name="boulder_a" parent="Boulders/ClustersB/BoulderClusterB8" unique_id=999073429 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.586377, -0.08701086, 0.25419715, 0.2598097, 0.02815216, -0.5896876, 0.068454444, 0.6384839, 0.06064196, -2.0021515, 4.054517, 2.2996044)
+
+[node name="boulder_c" parent="Boulders/ClustersB/BoulderClusterB8" unique_id=331114615 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.3437152, 0, 0.93907404, 0, 1, 0, -0.93907404, 0, 0.3437152, 3.2237625, 0.8181819, 0.30223656)
+
+[node name="ClustersC" type="Node3D" parent="Boulders" unique_id=784705050]
+
+[node name="BoulderClusterC" type="Node3D" parent="Boulders/ClustersC" unique_id=41890291]
+transform = Transform3D(0.28518304, 0, 0.9584731, 0, 1, 0, -0.9584731, 0, 0.28518304, -25.606173, 0, -53.676987)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC" unique_id=380202507 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC" unique_id=1528334221 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC" unique_id=1757780034 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC" unique_id=768512207 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC" unique_id=378468531 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="BoulderClusterC2" type="Node3D" parent="Boulders/ClustersC" unique_id=1423377756]
+transform = Transform3D(1.0335693, 0, -0.18502527, 0, 1.05, 0, 0.18502527, 0, 1.0335693, -14.23849, -0.11776447, -52.23891)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC2" unique_id=28868121 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC2" unique_id=1385889460 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC2" unique_id=603352381 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC2" unique_id=1652998613 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC2" unique_id=1245151912 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="BoulderClusterC3" type="Node3D" parent="Boulders/ClustersC" unique_id=623113520]
+transform = Transform3D(-0.5305445, 0, 0.8476571, 0, 1, 0, -0.8476571, 0, -0.5305445, 49.66462, 9.536743e-07, -52.37647)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC3" unique_id=243334653 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC3" unique_id=1399362723 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC3" unique_id=923127017 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC3" unique_id=1015541311 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC3" unique_id=1775275240 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="BoulderClusterC4" type="Node3D" parent="Boulders/ClustersC" unique_id=1835797130]
+transform = Transform3D(0.9970056, 0, 0.077329874, 0, 1, 0, -0.077329874, 0, 0.9970056, 19.945786, 0, 51.337055)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC4" unique_id=1447544642 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC4" unique_id=48779672 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC4" unique_id=572443536 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC4" unique_id=280557747 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC4" unique_id=1791673410 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="BoulderClusterC5" type="Node3D" parent="Boulders/ClustersC" unique_id=294017244]
+transform = Transform3D(0.60983664, 0, 1.033489, 0, 1.2, 0, -1.033489, 0, 0.60983664, 53.1741, 0, -6.3807945)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC5" unique_id=1753465233 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC5" unique_id=1995993499 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC5" unique_id=1175160896 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC5" unique_id=1691761386 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC5" unique_id=2131116533 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="BoulderClusterC6" type="Node3D" parent="Boulders/ClustersC" unique_id=40959295]
+transform = Transform3D(0.993155, 0, 0.11680415, 0, 1, 0, -0.11680415, 0, 0.993155, -20.319656, -7.6293945e-06, 51.804016)
+
+[node name="boulder_b" parent="Boulders/ClustersC/BoulderClusterC6" unique_id=1284535520 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.39999998, 0, 0, 0, 0.20534657, -0.34326783, 0, 0.34326783, 0.20534657, 1.6433523, 4.3644247, 2.348353)
+
+[node name="boulder_a" parent="Boulders/ClustersC/BoulderClusterC6" unique_id=1547275025 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01469624, 1.9564373, 0.07139778)
+
+[node name="boulder_c" parent="Boulders/ClustersC/BoulderClusterC6" unique_id=674674932 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14207923, 1.3826632, 0.72110987)
+
+[node name="boulder_a2" parent="Boulders/ClustersC/BoulderClusterC6" unique_id=1034949410 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, -0.36310756, 0.16523385, -1.1028719)
+
+[node name="boulder_b2" parent="Boulders/ClustersC/BoulderClusterC6" unique_id=1084327175 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.18200882, -0.37180278, -0.28042018, -0.25634658, 0.17136876, -0.39359766, 0.38879198, 0.28704605, -0.12823953, -3.976809, 1.4061085, 2.8862743)
+
+[node name="ClustersD" type="Node3D" parent="Boulders" unique_id=702231433]
+
+[node name="BoulderClusterD" type="Node3D" parent="Boulders/ClustersD" unique_id=1748167567]
+transform = Transform3D(0.036101557, 0, -0.9993481, 0, 1, 0, 0.9993481, 0, 0.036101557, -54.055874, 0, -27.137688)
+
+[node name="boulder_c" parent="Boulders/ClustersD/BoulderClusterD" unique_id=92778178 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.56645465, -0.029865338, -0.82355154, -0.009921709, 0.9990235, -0.04305301, 0.82403314, 0.032558613, 0.56560516, 0.31380937, 1.9034879, -0.10090923)
+
+[node name="boulder_a" parent="Boulders/ClustersD/BoulderClusterD" unique_id=101288144 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07612523, 0.68149316, -3.9627588)
+
+[node name="boulder_b" parent="Boulders/ClustersD/BoulderClusterD" unique_id=1799210448 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.77129614, 0, -0.6364764, 0, 1, 0, 0.6364764, 0, 0.77129614, 6.4541306, 0.98383987, -2.489152)
+
+[node name="boulder_a2" parent="Boulders/ClustersD/BoulderClusterD" unique_id=645764699 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.017685402, 0, 0.9998436, 0, 1, 0, -0.9998436, 0, 0.017685402, 2.4642878, 1.4673685, 0.9274569)
+
+[node name="BoulderClusterD2" type="Node3D" parent="Boulders/ClustersD" unique_id=1618358071]
+transform = Transform3D(-0.598436, 0, -0.04329363, 0, 0.6, 0, 0.04329363, 0, -0.598436, -19.244839, 7.6293945e-06, -53.33069)
+
+[node name="boulder_c" parent="Boulders/ClustersD/BoulderClusterD2" unique_id=1088450804 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.56645465, -0.029865338, -0.82355154, -0.009921709, 0.9990235, -0.04305301, 0.82403314, 0.032558613, 0.56560516, 0.31380937, 1.9034879, -0.10090923)
+
+[node name="boulder_a" parent="Boulders/ClustersD/BoulderClusterD2" unique_id=2127949156 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07612523, 0.68149316, -3.9627588)
+
+[node name="boulder_b" parent="Boulders/ClustersD/BoulderClusterD2" unique_id=1210010226 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.77129614, 0, -0.6364764, 0, 1, 0, 0.6364764, 0, 0.77129614, 6.4541306, 0.98383987, -2.489152)
+
+[node name="boulder_a2" parent="Boulders/ClustersD/BoulderClusterD2" unique_id=2134940339 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.017685402, 0, 0.9998436, 0, 1, 0, -0.9998436, 0, 0.017685402, 2.4642878, 1.4673685, 0.9274569)
+
+[node name="BoulderClusterD3" type="Node3D" parent="Boulders/ClustersD" unique_id=1781720220]
+transform = Transform3D(1.1999733, 0, -0.008001387, 0, 1.2000002, 0, 0.008001387, 0, 1.1999733, -34.404953, 0, 55.852642)
+
+[node name="boulder_c" parent="Boulders/ClustersD/BoulderClusterD3" unique_id=1642195738 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.56645465, -0.029865338, -0.82355154, -0.009921709, 0.9990235, -0.04305301, 0.82403314, 0.032558613, 0.56560516, 0.31380937, 1.9034879, -0.10090923)
+
+[node name="boulder_a" parent="Boulders/ClustersD/BoulderClusterD3" unique_id=361846828 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07612523, 0.68149316, -3.9627588)
+
+[node name="boulder_b" parent="Boulders/ClustersD/BoulderClusterD3" unique_id=1504643052 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.77129614, 0, -0.6364764, 0, 1, 0, 0.6364764, 0, 0.77129614, 6.4541306, 0.98383987, -2.489152)
+
+[node name="boulder_a2" parent="Boulders/ClustersD/BoulderClusterD3" unique_id=2086614089 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.017685402, 0, 0.9998436, 0, 1, 0, -0.9998436, 0, 0.017685402, 2.4642878, 1.4673685, 0.9274569)
+
+[node name="BoulderClusterD4" type="Node3D" parent="Boulders/ClustersD" unique_id=173707397]
+transform = Transform3D(0.29234713, 0, -0.95631236, 0, 1, 0, 0.95631236, 0, 0.29234713, 51.077698, 0, -15.331635)
+
+[node name="boulder_c" parent="Boulders/ClustersD/BoulderClusterD4" unique_id=583880276 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.56645465, -0.029865338, -0.82355154, -0.009921709, 0.9990235, -0.04305301, 0.82403314, 0.032558613, 0.56560516, 0.31380937, 1.9034879, -0.10090923)
+
+[node name="boulder_a" parent="Boulders/ClustersD/BoulderClusterD4" unique_id=730780536 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07612523, 0.68149316, -3.9627588)
+
+[node name="boulder_b" parent="Boulders/ClustersD/BoulderClusterD4" unique_id=2033777231 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.77129614, 0, -0.6364764, 0, 1, 0, 0.6364764, 0, 0.77129614, 6.4541306, 0.98383987, -2.489152)
+
+[node name="boulder_a2" parent="Boulders/ClustersD/BoulderClusterD4" unique_id=1390547751 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.017685402, 0, 0.9998436, 0, 1, 0, -0.9998436, 0, 0.017685402, 2.4642878, 1.4673685, 0.9274569)
+
+[node name="BoulderClusterD5" type="Node3D" parent="Boulders/ClustersD" unique_id=1316806134]
+transform = Transform3D(1.4292508, 0, -0.48717695, 0, 1.51, 0, 0.48717695, 0, 1.4292508, 50.178226, -1.9656553, 9.655838)
+
+[node name="boulder_c" parent="Boulders/ClustersD/BoulderClusterD5" unique_id=1356425178 instance=ExtResource("13_nb51f")]
+transform = Transform3D(0.5664547, -0.029865347, -0.82355154, -0.009921712, 0.99902374, -0.04305302, 0.82403344, 0.032558613, 0.56560516, 0.95318985, 1.1679872, -0.3188491)
+
+[node name="boulder_a" parent="Boulders/ClustersD/BoulderClusterD5" unique_id=1800652707 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07612523, 0.68149316, -3.9627588)
+
+[node name="boulder_b" parent="Boulders/ClustersD/BoulderClusterD5" unique_id=2087901324 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.77129614, 0, -0.6364764, 0, 1, 0, 0.6364764, 0, 0.77129614, 6.4541306, 0.98383987, -2.489152)
+
+[node name="boulder_a2" parent="Boulders/ClustersD/BoulderClusterD5" unique_id=896144782 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(0.017685402, 0, 0.9998436, 0, 1, 0, -0.9998436, 0, 0.017685402, 2.4642878, 1.4673685, 0.9274569)
+
+[node name="ClustersE" type="Node3D" parent="Boulders" unique_id=1679002118]
+
+[node name="BoulderClusterE" type="Node3D" parent="Boulders/ClustersE" unique_id=1485735591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.328491, 0, 50.758022)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE" unique_id=1405096391 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.92315984, 0.5676842, 3.9372659)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE" unique_id=1771801357 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989522, 0, -0.86608595, 0, 1, 0, 0.86608595, 0, -0.49989522, -4.7862525, 0, 0)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE" unique_id=1631487873 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE" unique_id=1500559312 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE" unique_id=1818098201 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="BoulderClusterE2" type="Node3D" parent="Boulders/ClustersE" unique_id=1309860197]
+transform = Transform3D(-0.7279728, 0, 0.685606, 0, 1, 0, -0.685606, 0, -0.7279728, 40.184803, 9.536743e-07, 51.128777)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE2" unique_id=262732989 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.30892944, 0.5676842, 3.2850838)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE2" unique_id=57949903 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989522, 0, -0.86608595, 0, 1, 0, 0.86608595, 0, -0.49989522, -4.7862525, 0, 0)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE2" unique_id=821944131 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE2" unique_id=1633751351 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE2" unique_id=769585683 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="BoulderClusterE3" type="Node3D" parent="Boulders/ClustersE" unique_id=565941454]
+transform = Transform3D(-0.031034982, 0, 1.1495812, 0, 1.15, 0, -1.1495812, 0, -0.031034982, 52.672703, 0, 33.318695)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE3" unique_id=200307078 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.92315984, 0.5676842, 3.9372659)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE3" unique_id=1526755255 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989522, 0, -0.86608595, 0, 1, 0, 0.86608595, 0, -0.49989522, -4.7862525, 0, 0)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE3" unique_id=1444845477 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE3" unique_id=3334533 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE3" unique_id=577838470 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="BoulderClusterE4" type="Node3D" parent="Boulders/ClustersE" unique_id=1003746912]
+transform = Transform3D(0.37261105, 0, -0.92798764, 0, 1, 0, 0.92798764, 0, 0.37261105, -50.14644, 1.2824678, 46.039566)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE4" unique_id=68671226 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.92315984, 0.5676842, 3.9372659)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE4" unique_id=1519846677 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989524, 0, -0.86608607, 0, 1, 0, 0.86608607, 0, -0.49989524, -3.7523384, 0, 0.41514587)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE4" unique_id=1408179046 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE4" unique_id=100839375 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE4" unique_id=1826705316 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="BoulderClusterE5" type="Node3D" parent="Boulders/ClustersE" unique_id=1461597829]
+transform = Transform3D(-0.9999839, 0, 0.005673529, 0, 1, 0, -0.005673529, 0, -0.9999839, 52.609238, 0, -41.42625)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE5" unique_id=965638343 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.92315984, 0.5676842, 3.9372659)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE5" unique_id=1956966925 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989522, 0, -0.86608595, 0, 1, 0, 0.86608595, 0, -0.49989522, -4.7862525, 0, 0)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE5" unique_id=1521137546 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE5" unique_id=2057761794 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE5" unique_id=1541075441 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="BoulderClusterE6" type="Node3D" parent="Boulders/ClustersE" unique_id=1460641526]
+transform = Transform3D(1.2094727, 0, 0.88722944, 0, 1.5, 0, -0.88722944, 0, 1.2094727, -54.49445, -2.0173016, -39.674835)
+
+[node name="boulder_c3" parent="Boulders/ClustersE/BoulderClusterE6" unique_id=1259656030 instance=ExtResource("13_nb51f")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.92315984, 0.5676842, 3.9372659)
+
+[node name="boulder_c2" parent="Boulders/ClustersE/BoulderClusterE6" unique_id=319326379 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.49989522, 0, -0.86608595, 0, 1, 0, 0.86608595, 0, -0.49989522, -4.7862525, 0, 0)
+
+[node name="boulder_c" parent="Boulders/ClustersE/BoulderClusterE6" unique_id=108795286 instance=ExtResource("13_nb51f")]
+transform = Transform3D(-0.8302889, 0, 0.55733323, 0, 1, 0, -0.55733323, 0, -0.8302889, 0.68489873, 0, -2.1541195)
+
+[node name="boulder_a" parent="Boulders/ClustersE/BoulderClusterE6" unique_id=1326048775 instance=ExtResource("11_rfjv2")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.6084191, 1.7634687, -0.4048686)
+
+[node name="boulder_b" parent="Boulders/ClustersE/BoulderClusterE6" unique_id=615840707 instance=ExtResource("12_1phco")]
+transform = Transform3D(0.955334, -0.2916313, 0.047834042, 0, -0.16185948, -0.9868138, 0.2955282, 0.94273674, -0.15462987, 0.4427433, 0, 3.3356903)
+
+[node name="Fences" type="Node3D" parent="." unique_id=1847065370]
+
+[node name="FenceRow" type="Node3D" parent="Fences" unique_id=65358543]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -49.88301, -0.28748035, 34.677883)
+
+[node name="fence" parent="Fences/FenceRow" unique_id=1037209290 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="fence2" parent="Fences/FenceRow" unique_id=1676853636 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.942055e-05)
+
+[node name="fence3" parent="Fences/FenceRow" unique_id=1045786220 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1000001)
+
+[node name="FenceRow2" type="Node3D" parent="Fences" unique_id=793691764]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -49.957043, -0.28748035, -5.238906)
+
+[node name="fence" parent="Fences/FenceRow2" unique_id=664953387 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="fence2" parent="Fences/FenceRow2" unique_id=1596402745 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.942055e-05)
+
+[node name="fence3" parent="Fences/FenceRow2" unique_id=2035378511 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1000001)
+
+[node name="fence4" parent="Fences/FenceRow2" unique_id=7613639 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2000003)
+
+[node name="FenceRow3" type="Node3D" parent="Fences" unique_id=1659825871]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0.17923236, -0.28748035, -49.74126)
+
+[node name="fence" parent="Fences/FenceRow3" unique_id=1595776826 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="fence2" parent="Fences/FenceRow3" unique_id=1012506632 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.942055e-05)
+
+[node name="fence4" parent="Fences/FenceRow3" unique_id=1499309227 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2000003)
+
+[node name="FenceRow4" type="Node3D" parent="Fences" unique_id=115991392]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 49.271202, -0.28748417, -23.08765)
+
+[node name="fence" parent="Fences/FenceRow4" unique_id=53591044 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="fence2" parent="Fences/FenceRow4" unique_id=1749919333 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.942055e-05)
+
+[node name="fence3" parent="Fences/FenceRow4" unique_id=1309247676 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1000001)
+
+[node name="FenceRow5" type="Node3D" parent="Fences" unique_id=1972248036]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 35.998802, -0.28747845, 49.251152)
+
+[node name="fence3" parent="Fences/FenceRow5" unique_id=41458548 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.300002)
+
+[node name="fence" parent="Fences/FenceRow5" unique_id=1655286691 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="fence2" parent="Fences/FenceRow5" unique_id=1423381046 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.942055e-05)
+
+[node name="fence4" parent="Fences/FenceRow5" unique_id=1013369628 instance=ExtResource("14_1phco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2000003)
+
 [connection signal="timeout" from="WaveManager/SpawnTimer" to="WaveManager" method="_on_spawn_timer_timeout"]
-[connection signal="pressed" from="UI/NextWaveButton" to="WaveManager" method="_on_next_wave_button_pressed"]
+[connection signal="pressed" from="UI/WaveMenuItems/NextWaveButton" to="WaveManager" method="_on_next_wave_button_pressed"]
+[connection signal="pressed" from="UI/GameOverMenuItems/RetryButton" to="UI" method="_on_retry_button_pressed"]

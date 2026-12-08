@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq6unxuya1sui"
-path="res://.godot/imported/old_enemy.png-00c72352c425ebff66559e4527d0aa18.ctex"
+uid="uid://7obv8x217ode"
+path="res://.godot/imported/health_panel.png-ca711107b628b77a7865e2e27be8ba94.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/old_enemy.png"
-dest_files=["res://.godot/imported/old_enemy.png-00c72352c425ebff66559e4527d0aa18.ctex"]
+source_file="res://Textures/UI Items/health_panel.png"
+dest_files=["res://.godot/imported/health_panel.png-ca711107b628b77a7865e2e27be8ba94.ctex"]
 
 [params]
 

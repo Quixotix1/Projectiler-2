@@ -6,12 +6,15 @@ extends CharacterBody3D
 @export var gun_object: Node
 @export var gun_anchor: Node
 
+var reload_timer: Timer
+
 # TO-DO: decouple into player information singleton when required
 @export_category("Values")
 @export var speed = 10.0
 @export var acceleration = 2.0
 @export var rotation_speed = 10.0
 @export var damage_force = 30.0
+@export var reload_speed = 1.0
 
 var target_velocity = Vector3.ZERO # Player will accelerate to this velocity at "acceleration"
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	rotate_right = RotateCommand.new(-rotation_speed)
 	fire_command = FireCommand.new()
 	aim_command = AimCommand.new(get_viewport().get_camera_3d())
+	
+	reload_timer = $ReloadTimer
 
 func _process_commands():
 	if Input.is_action_pressed("rotate_left"):
@@ -47,8 +52,9 @@ func _process_commands():
 		move_forward.execute(self)
 	if Input.is_action_pressed("down"):
 		move_backward.execute(self)
-	if Input.is_action_just_pressed("fire"):
+	if Input.is_action_pressed("fire") and reload_timer.is_stopped():
 		fire_command.execute(self)
+		reload_timer.start(reload_speed)
 	
 	aim_command.execute(self)
 
@@ -61,6 +67,7 @@ func _physics_process(delta: float) -> void:
 
 # TO-DO: End the game
 func die():
+	EventBus.game_over.emit()
 	queue_free()
 
 func take_damage(damaging_object: Node3D):

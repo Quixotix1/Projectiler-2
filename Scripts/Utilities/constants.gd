@@ -9,5 +9,8 @@ const SCENE_PATHS: Dictionary = {
 	# Bullets
 	"plain_bullet" : "uid://bve1ptvbl141m",
 	
+	# Scenes
+	"game_scene" : "uid://b2x2ga32644gh",
+	
 	"null" : ""
 }

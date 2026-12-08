@@ -1,8 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://bxxfa1bjg5pbf"]
 
-[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/health_panel.png" id="1_2qfua"]
-[ext_resource type="Texture2D" uid="uid://c35ova4nkgfap" path="res://Textures/health_bar_outline.png" id="1_723cw"]
-[ext_resource type="Texture2D" uid="uid://db8ygvle8tbmf" path="res://Textures/health_bar_fill.png" id="2_2qfua"]
+[ext_resource type="Texture2D" uid="uid://7obv8x217ode" path="res://Textures/UI Items/health_panel.png" id="1_2qfua"]
+[ext_resource type="Texture2D" uid="uid://c35ova4nkgfap" path="res://Textures/UI Items/health_bar_outline.png" id="1_723cw"]
+[ext_resource type="Texture2D" uid="uid://db8ygvle8tbmf" path="res://Textures/UI Items/health_bar_fill.png" id="2_2qfua"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2qfua"]
 texture = ExtResource("1_2qfua")

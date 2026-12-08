@@ -34,3 +34,6 @@ max_health = 30
 [node name="Collider" type="CollisionShape3D" parent="HealthComponent" unique_id=1093412997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98023e-06, -0.00429931, 0.000292778)
 shape = SubResource("CylinderShape3D_178ph")
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=332404024]
+one_shot = true
